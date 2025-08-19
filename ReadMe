@@ -1,0 +1,43 @@
+# MongoDB on Kubernetes with Helm
+
+This guide shows how to deploy **MongoDB** on Kubernetes using Helm, port-forward the service, and connect to MongoDB from **VS Code**.
+
+---
+
+## 🚀 Prerequisites
+Make sure you have the following installed:
+
+- [Docker](https://www.docker.com/)  
+- [Kubernetes (kubectl)](https://kubernetes.io/docs/tasks/tools/)  
+- [Helm](https://helm.sh/docs/intro/install/)  
+- [VS Code](https://code.visualstudio.com/)  
+- [MongoDB VS Code Extension](https://marketplace.visualstudio.com/items?itemName=mongodb.mongodb-vscode)  
+
+---
+
+## 📦 Install MongoDB with Helm
+
+Clone your MongoDB Helm chart or use your own:
+
+```bash
+helm install mongodb ./mongodb-chart --namespace database --create-namespace
+✅ This installs MongoDB into the database namespace.
+
+🔌 Port Forward MongoDB
+To connect locally, forward port 27017 from the cluster:
+
+kubectl port-forward svc/mongodb 27017:27017 -n database
+Now MongoDB is accessible on 127.0.0.1:27017.
+
+🔑 Connection String
+Use the following connection string (replace credentials with your values):
+
+mongodb://admin:secretpassword@127.0.0.1:27017/admin
+🖥️ Connect in VS Code
+Install the MongoDB VS Code Extension.
+
+Open the MongoDB extension in VS Code and click "Add Connection".
+
+Paste your connection string:
+mongodb://admin:secretpassword@127.0.0.1:27017/admin
+Click Connect. 🎉
